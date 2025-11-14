@@ -12,7 +12,7 @@ $(".factura").click(function () {
             <h4>Cliente: ${cliente} </h4>
             <h4>DIN: ${din}</h4>
             <h4>Matricula: ${matricula}</h4>
-            <h4>Deuda: ${deuda} <i class="bi bi-currency-euro"></i></h4>
+            <h4>Deuda: ${deuda} <i class="bi bi-currency-dollar"></i></h4>
         `;
 
   document.querySelector(".clienteModal").innerHTML = contenido;

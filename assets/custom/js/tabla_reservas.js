@@ -35,6 +35,7 @@ if (tbody) {
 
       $("#DetalleReserva").modal("show");
       try {
+        
         const response = await axios.post(
           "../acciones/CustomDetalleReserva.php",
           { reserva_id }
@@ -65,6 +66,9 @@ if (tbody) {
           date_registro,
         } = response.data;
         console.log(emailUser);
+// ✅ Formatear el total con puntuación colombiana
+  const totalFormateado = new Intl.NumberFormat("es-CO").format(total_pago_reserva);
+
 
         infoR1.innerHTML = `
         <h3 class="mt-3">
@@ -99,14 +103,15 @@ if (tbody) {
         <h4 class="card-text buttom mb-3">Fecha de Recogida: ${fecha_recogida}</h4>
         <h4 class="card-text buttom mb-3">Hora de Recogida: ${hora_recogida}</h4>
         <h4 class="card-text buttom mb-3">terminal_entrega: ${numero_vuelo_de_vuelta}</h4>
+        
         <h4 class="card-text buttom mb-3">Total Deauda: ${
           formato_pago !== null
             ? "<span style='color:green;'>" +
-              total_pago_reserva +
-              "<i class='bi bi-currency-euro'></i></span>"
+              totalFormateado +
+              "<i class='bi bi-currency-dollar'></i></span>"
             : "<span style='color:red;'>" +
-              total_pago_reserva +
-              "<i class='bi bi-currency-euro'></i></span>"
+              totalFormateado +
+              "<i class='bi bi-currency-dollar'></i></span>"
         }</h4>
         
         <h4 class="card-text buttom mb-3">Estatus Pago: ${

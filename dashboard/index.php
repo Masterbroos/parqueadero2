@@ -17,6 +17,13 @@ if (isset($_SESSION['emailUser']) != "") {
     .gj-picker-md table tr td.today div {
       color: #BDBDBD;
     }
+    body{
+    background-image: url('../assets/custom/imgs/1635.JPG') !important;
+    background-size: contain; /* Ajusta la imagen completa dentro del área visible */
+    background-repeat: no-repeat; /* Evita que se repita */
+    background-position: center center; /* Centra la imagen */
+    background-attachment: fixed; /* Mantiene la imagen fija al hacer scroll */
+    }
   </style>
 
   <body>
@@ -58,8 +65,8 @@ if (isset($_SESSION['emailUser']) != "") {
                             <select name="hora_entrega" id="hora_entrega" class="form-control form-control-lg campo_obligatorio" required>
                               <option value="" selected="">Seleccione</option>
                               <?php
-                              $start_time = strtotime('05:00');
-                              $end_time     = strtotime('24:00');
+                              $start_time = strtotime('07:00');
+                              $end_time     = strtotime('22:00');
                               $interval = 15 * 60; // 15 minutos en segundos
                               for ($time = $start_time; $time <= $end_time; $time += $interval) {
                                 $hora_militar = date("H:i", $time);
@@ -78,8 +85,8 @@ if (isset($_SESSION['emailUser']) != "") {
                             <select name="hora_recogida" id="hora_recogida" class="form-control form-control-lg campo_obligatorio" required>
                               <option value="" selected="">Seleccione</option>
                               <?php
-                              $start_time = strtotime('05:00');
-                              $end_time     = strtotime('24:00');
+                              $start_time = strtotime('07:00');
+                              $end_time     = strtotime('22:00');
                               $interval = 15 * 60; // 15 minutos en segundos
                               for ($time = $start_time; $time <= $end_time; $time += $interval) {
                                 $hora_militar = date("H:i", $time);
@@ -100,7 +107,7 @@ if (isset($_SESSION['emailUser']) != "") {
                               <option value="Plaza Cubierto">Plaza Cubierto</option>
                             </select>
                           </div>
-                          <div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
+                          <!--<div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
                             <label for="">Terminal de entrega</label>
                             <select name="terminal_entrega" class="form-control form-control-lg campo_obligatorio" required>
                               <option value="" selected>Seleccione</option>
@@ -113,18 +120,22 @@ if (isset($_SESSION['emailUser']) != "") {
                               <option value="" selected>Seleccione</option>
                               <option value="Aeropuerto 2">Aeropuerto 2</option>
                             </select>
-                          </div>
+                          </div>-->
                           <div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
                             <label for="">Matrícula</label>
                             <input type="text" name="matricula" class="form-control form-control-lg campo_obligatorio" required />
                           </div>
+                          <div class="col-md-6 mb-2">
+                            <label for="">Marca - Modelo</label>
+                            <input type="text" name="marca_modelo" class="form-control form-control-lg campo_obligatorio" required />
+                          </div>                          
                         </div>
                         <div class="row mb-2">
                           <div class="col-12 col-md-4 col-lg-6 col-xl-3 col-xxl-3 mb-2">
                             <label for="">Color</label>
                             <input type="text" name="color" class="form-control form-control-lg campo_obligatorio" required />
                           </div>
-                          <div class="col-md-6 mb-2">
+                          <!--<div class="col-md-6 mb-2">
                             <label for="">Marca - Modelo</label>
                             <input type="text" name="marca_modelo" class="form-control form-control-lg campo_obligatorio" required />
                           </div>
@@ -132,7 +143,7 @@ if (isset($_SESSION['emailUser']) != "") {
                           <div class="col-12 col-md-4 col-lg-6 col-xl-3 col-xxl-3 mb-2">
                             <label for="">Nº Vuelo de Vuelta</label>
                             <input type="text" name="numero_vuelo_de_vuelta" class="form-control form-control-lg campo_obligatorio" />
-                          </div>
+                          </div>-->
                         </div>
 
                         <div class="row mb-2">

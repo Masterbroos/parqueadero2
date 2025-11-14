@@ -7,7 +7,17 @@
   include('msjs.php');
   include("dashboard/bases/loader.html");
   ?>
+<style>
+  body {
+    /*background-color: #f5f7ff !important;*/
+    background-image: url('assets/custom/imgs/1635.JPG') !important;
+    background-size: contain; /* Ajusta la imagen completa dentro del área visible */
+    background-repeat: no-repeat; /* Evita que se repita */
+    background-position: center center; /* Centra la imagen */
+    background-attachment: fixed; /* Mantiene la imagen fija al hacer scroll */
 
+  }
+</style>
 
   <div class="container-scroller">
     <div class="container-fluid page-body-wrapper full-page-wrapper">

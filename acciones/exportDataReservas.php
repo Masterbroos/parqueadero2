@@ -21,7 +21,7 @@ function imprimirFila($fila)
 }
 
 // Encabezados
-$encabezados = ['Número', 'Fecha de entrega', 'Hora de entrega', 'Fecha de recogida', 'Hora de recogida', 'Tipo de plaza', 'Terminal de entrega', 'Terminal de recogida', 'Matrícula', 'Servicios Adicionales'];
+$encabezados = ['Numero', 'Fecha de entrega', 'Hora de entrega', 'Fecha de recogida', 'Hora de recogida', 'Tipo de plaza',/* 'Terminal de entrega', 'Terminal de recogida',*/ 'Matricula', 'Servicios Adicionales'];
 imprimirFila($encabezados);
 
 // Datos
@@ -34,8 +34,8 @@ while ($reserva = mysqli_fetch_assoc($query)) {
         $reserva['fecha_recogida'],
         $reserva['hora_recogida'],
         $reserva['tipo_plaza'],
-        $reserva['terminal_entrega'],
-        $reserva['terminal_recogida'],
+        //$reserva['terminal_entrega'],
+       // $reserva['terminal_recogida'],
         $reserva['matricula'],
         $reserva['servicio_adicional']
     ];

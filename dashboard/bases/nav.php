@@ -33,6 +33,12 @@
           <span class="menu-title">Historial de Reservas</span>
         </a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link" href="Estadisticas.php">
+          <i class="bi bi-bar-chart menu-icon"></i>
+          <span class="menu-title">Estadisticas</span>
+        </a>
+      </li>      
     <?php } else { ?>
       <li class="nav-item active">
         <a class="nav-link" href="./">

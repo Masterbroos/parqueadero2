@@ -6,7 +6,7 @@
   border-radius: 3px;
 }
 .sidebar .nav:not(.sub-menu) > .nav-item > .nav-link[aria-expanded="true"] {
-  background-color: #f60 !important;
+  background-color: #3A7CA5 !important;
 }
 .sidebar .nav.sub-menu {
   padding: 5px !important;
@@ -30,7 +30,7 @@ select.form-control {
 }
 .bi-person-fill {
   font-size: 30px;
-  color: #ff6600;
+  color: #3A7CA5;
 }
 
 .perfil_radius {
@@ -53,32 +53,32 @@ select.form-control {
 }
 
 .gj-picker-md [role="header"] {
-  background: #f60 !important;
+  background: #3A7CA5 !important;
 }
 .gj-picker-md [role="footer"] button.gj-button-md {
-  color: #f60 !important;
+  color: #3A7CA5 !important;
 }
 .gj-picker-md .arrow-begin,
 .gj-picker-md [role="body"] [role="arrow"] {
-  background-color: #f60 !important;
+  background-color: #3A7CA5 !important;
 }
 .gj-picker-md .arrow-end {
-  border: 16px solid #f60;
+  border: 16px solid #3A7CA5;
 }
 .gj-icon {
-  color: #f60 !important;
+  color: #3A7CA5 !important;
 }
 .gj-picker-md table tr td.selected.gj-cursor-pointer div {
-  background-color: #f60 !important;
+  background-color: #3A7CA5 !important;
 }
 .card.card-light-danger {
-  background: #f60 !important;
+  background: #3A7CA5 !important;
 }
 .toast {
   border: none !important;
 }
 .bi-filetype-csv {
-  color: #f60 !important;
+  color: #3A7CA5 !important;
 }
 .bi-filetype-csv:hover {
   cursor: pointer;
@@ -89,7 +89,7 @@ select.form-control {
 }
 .bi-filetype-pdf,
 .bi-receipt {
-  color: #f60 !important;
+  color: #3A7CA5 !important;
   font-size: 25px;
 }
 .sin_deuda {
@@ -122,5 +122,5 @@ body tr td:hover {
 }
 .campo_obligatorio {
   outline: none !important;
-  border: 1px solid #f60 !important;
+  border: 1px solid #3A7CA5 !important;
 }

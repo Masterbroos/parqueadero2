@@ -47,7 +47,7 @@ if (isset($_SESSION['emailUser']) != "" && $_SESSION['rol'] == 1) {
                                                     <tr>
                                                         <th>Nº Reserva</th>
                                                         <th>Cliente</th>
-                                                        <th>DNI / CIF</th>
+                                                        <th>D. Identidad</th>
                                                         <th>Teléfono</th>
                                                         <th>Matrícula</th>
                                                         <th>Fecha de entrega</th>
@@ -85,18 +85,19 @@ if (isset($_SESSION['emailUser']) != "" && $_SESSION['rol'] == 1) {
                                                             <td class="custom_td"><?php echo $reserva["hora_recogida"]; ?></td>
                                                             <td class="custom_td">
                                                                 <span class="<?php echo isset($reserva['formato_pago']) ? 'sin_deuda' : 'deuda' ?>">
-                                                                    <?php echo $reserva["total_pago_reserva"]; ?>
-                                                                    <i class="bi bi-currency-euro"></i>
+                                                                    <?php echo number_format($reserva["total_pago_reserva"], 0, ',', '.'); ?>
+                                                                    
+                                                                    <i class="bi bi-currency-dollar"></i>
                                                                 </span>
                                                             </td>
                                                             <td class="custom_td"><?php echo $reserva["tipo_plaza"]; ?></td>
                                                             <td class="custom_td"><?php echo $reserva["servicio_adicional"]; ?></td>
                                                             <td class="custom_td" style="display: flex;justify-content: space-around;">
-                                                                <a href="ReservaPDF.php?idReserva=<?php echo $reserva["id"]; ?>" title="Descargar Reserva">
+                                                                <a href="ReservaPDF.php?idReserva=<?php echo $reserva["id"]; ?>" title="Descargar Reserva" target="_blank">
                                                                     <i class="bi bi-filetype-pdf"></i>
                                                                 </a>
                                                                 <?php if (isset($reserva["formato_pago"])) { ?>
-                                                                    <a href="FacturaClientePDF.php?idReserva=<?php echo $reserva["id"]; ?>" title="Descargar Factura">
+                                                                    <a href="FacturaClientePDF.php?idReserva=<?php echo $reserva["id"]; ?>" title="Descargar Factura" target="_blank">
                                                                         <i class="bi bi-receipt sin_deuda"></i>
                                                                     </a>
                                                                 <?php } ?>

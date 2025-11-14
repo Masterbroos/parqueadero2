@@ -51,8 +51,8 @@ if (isset($_SESSION['emailUser']) != "") {
                                                     <select name="hora_entrega" id="hora_entrega" class="form-control form-control-lg" required>
                                                         <option value="" selected="">Seleccione</option>
                                                         <?php
-                                                        $start_time = strtotime('05:00');
-                                                        $end_time     = strtotime('24:00');
+                                                        $start_time = strtotime('07:00');
+                                                        $end_time     = strtotime('22:00');
                                                         $interval = 15 * 60; // 15 minutos en segundos
                                                         for ($time = $start_time; $time <= $end_time; $time += $interval) {
                                                             $hora_militar = date("H:i", $time);
@@ -71,8 +71,8 @@ if (isset($_SESSION['emailUser']) != "") {
                                                     <select name="hora_recogida" id="hora_recogida" class="form-control form-control-lg" required>
                                                         <option value="" selected="">Seleccione</option>
                                                         <?php
-                                                        $start_time = strtotime('05:00');
-                                                        $end_time     = strtotime('24:00');
+                                                        $start_time = strtotime('07:00');
+                                                        $end_time     = strtotime('22:00');
                                                         $interval = 15 * 60; // 15 minutos en segundos
                                                         for ($time = $start_time; $time <= $end_time; $time += $interval) {
                                                             $hora_militar = date("H:i", $time);
@@ -94,34 +94,39 @@ if (isset($_SESSION['emailUser']) != "") {
                                                     </select>
                                                 </div>
                                                 <div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
-                                                    <label for="">Terminal de entrega</label>
-                                                    <input type="text" name="terminal_entrega" class="form-control form-control-lg" required />
-                                                </div>
-                                                <div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
-                                                    <label for="">Terminal de recogida</label>
-                                                    <input type="text" name="terminal_recogida" class="form-control form-control-lg" required />
-                                                </div>
-                                                <div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
                                                     <label for="">Matrícula</label>
                                                     <input type="text" name="matricula" class="form-control form-control-lg" required />
+                                                </div>   
+                                                <div class="col-md-6 mb-2">
+                                                    <label for="">Marca - Modelo</label>
+                                                    <input type="text" name="marca_modelo" class="form-control form-control-lg" required />
+                                                </div>                                                                                             
+                                                <!--<div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
+                                                    <!-<label for="">Terminal de entrega</label>
+                                                    <input type="text" name="terminal_entrega" class="form-control form-control-lg" required />--
                                                 </div>
+                                                <div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
+                                                    <--<label for="">Terminal de recogida</label>
+                                                    <input type="text" name="terminal_recogida" class="form-control form-control-lg" required />--
+                                                </div>-->
+
                                             </div>
                                             <div class="row mb-2">
                                                 <div class="col-12 col-md-4 col-lg-6 col-xl-3 col-xxl-3 mb-2">
                                                     <label for="">Color</label>
                                                     <input type="text" name="color" class="form-control form-control-lg" require />
                                                 </div>
-                                                <div class="col-md-6 mb-2">
+                                                <!--<div class="col-md-6 mb-2">
                                                     <label for="">Marca - Modelo</label>
                                                     <input type="text" name="marca_modelo" class="form-control form-control-lg" required />
-                                                </div>
-                                                <div class="col-12 col-md-4 col-lg-6 col-xl-3 col-xxl-3 mb-2">
+                                                </div>-->
+                                                <!--<div class="col-12 col-md-4 col-lg-6 col-xl-3 col-xxl-3 mb-2">
                                                     <label for="">Nº Vuelo de Vuelta</label>
                                                     <input type="text" name="numero_vuelo_de_vuelta" class="form-control form-control-lg" />
-                                                </div>
+                                                </div>-->
                                                 <div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
                                                     <label for="">Asignar Reserva</label>
-                                                    <select name="IdUser" class="form-control form-control-lg" style="border: 1px solid #f60 !important;" required>
+                                                    <select name="IdUser" class="form-control form-control-lg" style="border: 1px solid #3A7CA5 !important;" required>
                                                         <option value="" selected>Seleccione</option>
                                                         <?php
                                                         while ($cliente = mysqli_fetch_array($clientesBD)) { ?>
@@ -133,7 +138,7 @@ if (isset($_SESSION['emailUser']) != "") {
                                                 </div>
                                                 <div class="col-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 mb-2">
                                                     <label for="">Aplicar Descuento %</label>
-                                                    <input type="number" name="descuento" id="descuento" value="0" oninput="actualizarTotalConDescuento(this.value)" class="form-control form-control-lg" />
+                                                    <input type="number" name="descuento" id="descuento" value="0" min="0" oninput="actualizarTotalConDescuento(this.value)" class="form-control form-control-lg" />
                                                 </div>
                                                 <div class="col-md-6 mb-2">
                                                     <label for="">Servicios Adicionales</label>
@@ -143,6 +148,7 @@ if (isset($_SESSION['emailUser']) != "") {
                                                     </div>
                                                 </div>
                                             </div>
+                                            <!--
                                             <div class="row mb-3">
                                                 <div class="col-12 col-md-6 col-lg-6 col-xl-6 col-xxl-3 mb-2">
                                                     <label for="servicios_extras">Servicios adicionales</label>
@@ -155,6 +161,7 @@ if (isset($_SESSION['emailUser']) != "") {
                                                     <input type="text" name="total_gasto_extras" oninput="formatCurrency(event)" class="form-control" value="0">
                                                 </div>
                                             </div>
+                                                        -->
 
                                             <div class="row justify-content-md-center mb-3">
                                                 <div class="col-md-6">

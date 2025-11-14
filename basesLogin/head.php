@@ -1,7 +1,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <title>PARKING</title>
+  <title>PARQUEADERO</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
   <link rel="stylesheet" href="assets/vendors/feather/feather.css" />
   <link rel="stylesheet" href="assets/vendors/ti-icons/css/themify-icons.css" />

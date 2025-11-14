@@ -1,5 +1,5 @@
 <?php
-require_once('../tcpdf/tcpdf.php');
+require_once('../vendor/tecnickcom/tcpdf/tcpdf.php');
 require_once('../config/config.php');
 date_default_timezone_set("Europe/Madrid");
 $horaEnEspana = date("Y-m-d");
@@ -126,28 +126,28 @@ class MYPDF extends TCPDF
 
         $this->SetFont('Times', '', 12);
         $this->SetXY(10, 20);
-        $this->Cell(0, 0, 'NEW YORK PARKING', 0, 1, 'L'); // Cambié el último parámetro a 1
+        $this->Cell(0, 0, 'PAEQUEANDO', 0, 1, 'L'); // Cambié el último parámetro a 1
 
         $this->SetX(10);
         $this->Cell(0, 0, 'E72706781', 0, 1, 'L');
 
         $this->SetX(10);
-        $this->Cell(0, 0, 'Ctra. Aeropuerto-Bogota s/n CV-852', 0, 1, 'L');
+        $this->Cell(0, 0, 'Quibdo-Choco', 0, 1, 'L');
 
         $this->SetX(10);
-        $this->Cell(0, 0, '03320 Torrellano(Parking)', 0, 1, 'L');
+        $this->Cell(0, 0, 'Cll 24 #4-20 Barrio el Centro', 0, 1, 'L');
 
         $this->SetX(10);
-        $this->Cell(0, 0, 'Oficina +34 999 880 021', 0, 1, 'L');
+        $this->Cell(0, 0, 'Oficina +57 999 880 021', 0, 1, 'L');
 
         $this->SetX(10);
-        $this->Cell(0, 0, 'Movil +57 321 001 235', 0, 1, 'L');
+        $this->Cell(0, 0, 'Movil +57 312 840 1826', 0, 1, 'L');
 
         $this->SetX(10);
-        $this->Cell(0, 0, 'info@parking.com', 0, 1, 'L');
+        $this->Cell(0, 0, 'info@Parqueando.com', 0, 1, 'L');
 
         $this->SetX(10);
-        $this->Cell(0, 0, 'www.urianviera.com', 0, 1, 'L');
+        $this->Cell(0, 0, 'www.parqueando.com', 0, 1, 'L');
 
         //Linea Horizontal
         $this->Line(10, 70, 200, 70); // Cambia los valores según tu diseño
@@ -187,11 +187,14 @@ $pdf->Ln(28);
 $cliente = array(
     'Código Cliente' => $idUser,
     'Cliente' => $rowReserva["nombre_completo"],
-    'DNI / Passport' => $rowReserva["din"],
+    'D. Identidad' => $rowReserva["din"],
     'Dirección' => $rowReserva["direccion_completa"],
     'Teléfono' => $rowReserva["tlf"],
-    'Terminal de entrega' => $rowReserva['terminal_entrega'],
-    'Terminal de recogida' => $rowReserva['terminal_recogida'],
+    //'Terminal de entrega' => $rowReserva['terminal_entrega'],
+    //'Terminal de recogida' => $rowReserva['terminal_recogida'],
+    ' ' => '', // espacio 1
+    '  ' => '', // espacio 2
+
 );
 
 // Configuración de la fuente
@@ -264,23 +267,23 @@ $precioConIva = ($rowReserva['total_pago_reserva']); // Precio del producto con 
 $sumaTotal = ($precioConIva + $rowReserva['total_gasto_extras']);
 
 //Base Impuesto
-$porcentajeIva = 21; // Porcentaje de IVA
+$porcentajeIva = 19; // Porcentaje de IVA
 $precioSinIva = $sumaTotal / (1 + ($porcentajeIva / 100));
 $iva = $precioSinIva * ($porcentajeIva / 100);
 
 
 // Información para la primera tabla
 $tablaDatos1 = array(
-    'Precio Estancia'   => number_format($precioConIva, 2) . ' €',
-    'Servicio Adicional' => number_format($rowReserva['total_gasto_extras'], 2) . ' €',
-    'SUMA TOTAL'        => $sumaTotal . ' €'
+    'Precio Estancia'   => number_format($precioConIva, 2) . ' $',
+    'Servicio Adicional' => number_format($rowReserva['total_gasto_extras'], 2) . ' $',
+    'SUMA TOTAL'        => $sumaTotal . ' $'
 );
 
 // Información para la segunda tabla
 $tablaDatos2 = array(
-    'Base Imp'          => number_format($precioSinIva, 2) . ' €',
-    'IVA 21 %'          => number_format($iva, 2) . ' €',
-    'TOTAL'             => $sumaTotal . ' €',
+    'Base Imp'          => number_format($precioSinIva, 2) . ' $',
+    'IVA 19 %'          => number_format($iva, 2) . ' $',
+    'TOTAL'             => number_format($sumaTotal) . ' $',
 );
 
 // Configuración de la tabla

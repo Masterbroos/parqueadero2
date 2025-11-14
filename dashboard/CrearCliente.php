@@ -49,7 +49,7 @@ if (isset($_SESSION['emailUser']) != "" && $_SESSION['rol'] == 1) {
                                                         <input type="text" name="nombre_completo" class="form-control form-control-lg" required="" placeholder="Nombre completo / Razón social" value="<?php echo isset($infoCliente['nombre_completo']) ? $infoCliente['nombre_completo'] : ''; ?>">
                                                     </div>
                                                     <div class="col-md-6">
-                                                        <input type="text" name="din" class="form-control form-control-lg" placeholder="DNI / CIF" value="<?php echo isset($infoCliente['din']) ? $infoCliente['din'] : ''; ?>">
+                                                        <input type="text" name="din" class="form-control form-control-lg" placeholder="D. Identidad" value="<?php echo isset($infoCliente['din']) ? $infoCliente['din'] : ''; ?>">
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
@@ -102,7 +102,7 @@ if (isset($_SESSION['emailUser']) != "" && $_SESSION['rol'] == 1) {
                                                     <tr>
                                                         <th>Nº Cliente</th>
                                                         <th>Cliente</th>
-                                                        <th>DNI / CIF</th>
+                                                        <th>D. Identidad</th>
                                                         <th>Email</th>
                                                         <th>Teléfono</th>
                                                         <th>Dirección</th>

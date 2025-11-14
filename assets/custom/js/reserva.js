@@ -170,12 +170,17 @@ const calcularPago = async (tipoPlaza) => {
     // Manejar la respuesta según sea necesario
     const dataFromServer = response.data;
     const valor = dataFromServer[0].valor;
-
+const formatearCOP = v =>
+  Number(v).toLocaleString("es-CO", {
+    //style: "currency",
+    //currency: "COP",
+    minimumFractionDigits: 0
+  });
     //Actualizando valor para el pago_original
-    pago_original = valor;
+    pago_original = formatearCOP(valor);
     //console.log("Pago a pagar: " + pago_original);
 
-    totalR.innerHTML = `${valor} €, con el IVA incluido.`;
+    totalR.innerHTML = `${formatearCOP(valor)} $, con el IVA incluido.`;
     pagoTotalBD.value = valor;
 
     limpiarDescuento();
@@ -184,6 +189,39 @@ const calcularPago = async (tipoPlaza) => {
     console.error("Error al consultar el valor a Pagar:", error);
   }
 };
+//nuevo
+/*
+const actualizarTotalConDescuento = (PorcentajeDescuento) => {
+  const porcentajeNumerico = parseFloat(
+    PorcentajeDescuento.replace(/[^\d.]/g, "")
+  );
+
+  if (isNaN(porcentajeNumerico)) {
+    mi_alerta("Porcentaje solo debe ser numérico", 0);
+    return;
+  }
+
+  if (porcentajeNumerico > 100) {
+    mi_alerta("El porcentaje de descuento no puede ser mayor a 100", 0);
+    return;
+  }
+
+  // Calcula el nuevo total con descuento
+  const nuevoTotal = pago_original - pago_original * (porcentajeNumerico / 100);
+
+  // Formato colombiano con separadores de miles
+  const formatoColombiano = new Intl.NumberFormat("es-CO").format(nuevoTotal);
+
+  // Actualiza el campo oculto con el valor sin formato
+  document.querySelector("#total_pago_reserva").value = nuevoTotal.toFixed(2);
+
+  // Muestra el valor con puntuación colombiana
+  let totalReserva = document.querySelector("#totalReserva");
+  totalReserva.innerHTML = `
+    ${formatoColombiano} <i class="bi bi-currency-dollar"></i>, con el IVA incluido.
+  `;
+};*/
+
 
 const actualizarTotalConDescuento = (PorcentajeDescuento) => {
   //console.log("en la funcion actualizarTotalConDescuento", pago_original);
@@ -206,13 +244,23 @@ const actualizarTotalConDescuento = (PorcentajeDescuento) => {
   // Calcula el nuevo total con descuento
   const nuevoTotal =
     pago_original - pago_original * (PorcentajeDescuento / 100);
-  const descuentoTotal = nuevoTotal.toFixed(2);
+  const descuentoTotal = nuevoTotal/*.toFixed(0)*/;
+const formatearCOP = v =>
+  Number(v).toLocaleString("es-CO", {
+    //style: "currency",
+    //currency: "COP",
+    minimumFractionDigits: 0
+  });
+  /*const descuentoTotal = new Intl.NumberFormat("es-CO", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+  }).format(nuevoTotal);*/
 
   let totalReserva = document.querySelector("#totalReserva");
   document.querySelector("#total_pago_reserva").value = descuentoTotal;
 
   totalReserva.innerHTML = `
-            ${descuentoTotal} €, con el IVA incluido.
+            ${formatearCOP(descuentoTotal)} $, con el IVA incluido.
         `;
 };
 

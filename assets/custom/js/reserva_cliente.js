@@ -158,9 +158,17 @@ const calcularPago = async (tipoPlaza) => {
     // Manejar la respuesta según sea necesario
     const dataFromServer = response.data;
     const valor = dataFromServer[0].valor;
+    
+const formatearCOP = v =>
+  Number(v).toLocaleString("es-CO", {
+    //style: "currency",
+    //currency: "COP",
+    minimumFractionDigits: 0
+  });
 
-    totalR.innerHTML = `${valor} €, con el IVA incluido.`;
-    pagoTotalBD.value = valor;
+
+    totalR.innerHTML = `${formatearCOP(valor)} $, con el IVA incluido.`;
+    pagoTotalBD.value = formatearCOP(valor);
   } catch (error) {
     // Manejar errores
     console.error("Error al consultar el valor a Pagar:", error);

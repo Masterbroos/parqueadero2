@@ -48,10 +48,10 @@ if (isset($_SESSION['emailUser']) != "" && $_SESSION['rol'] == 1) {
                                                     <tr>
                                                         <th>Nº Reserva</th>
                                                         <th>Cliente</th>
-                                                        <th>DNI / CIF</th>
+                                                        <th>D. Identidad</th>
                                                         <th>Teléfono</th>
                                                         <th>Matrícula</th>
-                                                        <th>Fecha de entrega</th>
+                                                        <th>Fecha de entrega</th> 
                                                         <th>Hora de entrega</th>
                                                         <th>Fecha de recogida</th>
                                                         <th>Hora de recogida</th>
@@ -86,8 +86,9 @@ if (isset($_SESSION['emailUser']) != "" && $_SESSION['rol'] == 1) {
                                                             <td class="custom_td"><?php echo $reserva["hora_recogida"]; ?></td>
                                                             <td class="custom_td">
                                                                 <span class="<?php echo isset($reserva['formato_pago']) ? 'sin_deuda' : 'deuda' ?>">
-                                                                    <?php echo $reserva["total_pago_reserva"]; ?>
-                                                                    <i class="bi bi-currency-euro"></i>
+                                                                    <?php echo number_format($reserva["total_pago_reserva"], 0, ',', '.'); ?>
+                                                                    
+                                                                    <i class="bi bi-currency-dollar"></i>
                                                                 </span>
                                                             </td>
                                                             <td class="custom_td"><?php echo $reserva["tipo_plaza"]; ?></td>
@@ -97,7 +98,7 @@ if (isset($_SESSION['emailUser']) != "" && $_SESSION['rol'] == 1) {
                                                                 </button>
                                                             </td>
                                                             <td class="custom_td" style="display: flex;justify-content: center;">
-                                                                <a href="ReservaPDF.php?idReserva=<?php echo $reserva["id"]; ?>" title="Descargar Recibo de Aparcamiento">
+                                                                <a href="ReservaPDF.php?idReserva=<?php echo $reserva["id"]; ?>" title="Descargar Recibo de Aparcamiento" target="_blank">
                                                                     <i class="bi bi-filetype-pdf"></i>
                                                                 </a>
                                                             </td>
